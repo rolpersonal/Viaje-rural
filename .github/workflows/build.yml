@@ -16,14 +16,25 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Build with Gradle
+      - name: Decode keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           TARGET_DIR=$(find . -type d -name "android-native" | head -n 1)
           if [ -z "$TARGET_DIR" ]; then
             echo "ERROR: No se encontró la carpeta android-native"
             exit 1
           fi
-          echo "Entrando a la carpeta: $TARGET_DIR"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$TARGET_DIR/release.jks"
+
+      - name: Build with Gradle
+        env:
+          KEYSTORE_FILE: release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          TARGET_DIR=$(find . -type d -name "android-native" | head -n 1)
           cd "$TARGET_DIR"
           chmod +x gradlew || true
           if [ -f "gradlew" ]; then
@@ -44,4 +55,4 @@ jobs:
         with:
           name: viaje-rural-aab
           path: "**/*.aab"
-
+          
