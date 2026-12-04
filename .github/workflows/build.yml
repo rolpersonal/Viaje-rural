@@ -44,6 +44,20 @@ jobs:
             ./gradlew assembleDebug bundleRelease
           fi
 
+      - name: Sign AAB
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          TARGET_DIR=$(find . -type d -name "android-native" | head -n 1)
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore "$TARGET_DIR/release.jks" \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            "$TARGET_DIR/app/build/outputs/bundle/release/app-release.aab" \
+            "$KEY_ALIAS"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
