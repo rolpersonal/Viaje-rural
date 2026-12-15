@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Viaje Rural | Movilidad Comunitaria y Ahorro de Datos</title>
-  <meta name="description" content="Plataforma tecnológica de conexión entre pasajeros y conductores locales en zonas rurales de Costa Rica." />
+  <meta name="description" content="Plataforma tecnológica de conexión entre pasajeros y conductores locales en zonas rurales de Costa Rica, operada por Servi Eternal S.A." />
   <style>
     :root {
       --verde: #16a34a;
@@ -34,10 +34,12 @@
     .kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--verde-oscuro); margin-bottom: 0.5rem; }
     h1 { font-size: 1.85rem; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 0.75rem; color: var(--texto); }
     .lead { color: var(--gris); font-size: 0.98rem; margin-bottom: 1.25rem; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.1rem; }
-    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; background: var(--verde); color: var(--blanco); text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 0.75rem 1.2rem; border-radius: 11px; border: none; cursor: pointer; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.65rem; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; background: var(--verde); color: var(--blanco); text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 0.75rem 1.2rem; border-radius: 11px; border: none; cursor: pointer; }
     .btn-primary:hover { background: var(--verde-oscuro); }
-    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; background: var(--blanco); color: var(--texto); text-decoration: none; font-weight: 700; font-size: 0.92rem; padding: 0.72rem 1.1rem; border-radius: 11px; border: 1px solid var(--borde); }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; background: var(--blanco); color: var(--texto); text-decoration: none; font-weight: 700; font-size: 0.92rem; padding: 0.72rem 1.1rem; border-radius: 11px; border: 1px solid var(--borde); cursor: pointer; }
+    .btn-secondary:hover { background: #f8fafc; }
+    .test-note { font-size: 0.8rem; color: var(--gris); margin-bottom: 1rem; }
     .status-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.9rem; border-top: 1px solid #f1f5f9; font-size: 0.82rem; color: var(--gris); }
     .status-line a { color: var(--verde-oscuro); font-weight: 700; text-decoration: none; }
 
@@ -73,7 +75,7 @@
           <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
         <a href="privacidad.html" class="link-pill" id="nav-privacy">Políticas</a>
-        <a href="https://wa.me/50660111182?text=Hola%2C%20necesito%20soporte%20con%20Viaje%20Rural" target="_blank" class="support-pill" id="nav-support">Soporte</a>
+        <a href="https://wa.me/50660111182?text=Hola%2C%20necesito%20soporte%20con%20Viaje%20Rural" target="_blank" rel="noopener" class="support-pill" id="nav-support">Soporte</a>
       </div>
     </div>
   </header>
@@ -85,12 +87,14 @@
       <p class="lead" id="t-lead">Herramienta digital pensada para comunidades y rutas rurales de Costa Rica. El mapa solo carga bajo demanda y cada traslado se coordina sin comisiones por viaje.</p>
 
       <div class="cta-row">
-        <a href="https://wa.me/50660111182?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Viaje%20Rural" target="_blank" class="btn-primary" id="t-cta-wa">WhatsApp Soporte (6011-1182)</a>
-        <a href="privacidad.html" class="btn-secondary" id="t-cta-priv">Ver Política de Privacidad</a>
+        <a id="t-cta-play" href="https://play.google.com/apps/internaltest/4701059510047744072" target="_blank" rel="noopener" class="btn-primary">▶ Google Play (Prueba cerrada)</a>
+        <a href="https://wa.me/50660111182?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Viaje%20Rural" target="_blank" rel="noopener" class="btn-secondary" id="t-cta-wa">WhatsApp (6011-1182)</a>
+        <a href="privacidad.html" class="btn-secondary" id="t-cta-priv">Política de Privacidad</a>
       </div>
+      <p class="test-note" id="t-test-note">Acceso disponible para probadores habilitados en Google Play Console.</p>
 
       <div class="status-line">
-        <span id="t-status">Operado por <strong>Servi Eternal S.A.</strong> · Red de contacto comunitario</span>
+        <span id="t-status">Operado por <strong>Servi Eternal S.A.</strong> · Céd. Jur. <strong>3-101-862159</strong> · Inicio: Diciembre 2026</span>
         <a href="privacidad.html" id="t-del-link">Eliminación de datos</a>
       </div>
     </section>
@@ -127,20 +131,20 @@
       </div>
       <div class="info-card">
         <h3 id="t-drv-t">Para Conductores</h3>
-        <p id="t-drv-d">Licencia mensual fija de conexión (₡7,000 IVA incluido) sin porcentajes descontados por cada viaje realizado.</p>
+        <p id="t-drv-d">Licencia mensual de conexión según la tarifa vigente configurada en la aplicación (sujeta a ajustes anuales de hasta un 10 %, IVA incluido), sin porcentajes descontados por cada viaje realizado.</p>
       </div>
     </div>
 
     <div class="legal-box" id="t-legal">
-      <strong>Aviso importante:</strong> Viaje Rural es una herramienta tecnológica de contacto comunitario operada por <strong>Servi Eternal S.A.</strong> No presta servicio directo de transporte ni actúa como intermediaria de cobros de viajes.
+      <strong>Respaldo institucional:</strong> Viaje Rural es una herramienta tecnológica de contacto comunitario que inicia operaciones en <strong>diciembre de 2026</strong>, desarrollada y operada por <strong>Servi Eternal S.A.</strong> (Cédula Jurídica <strong>3-101-862159</strong>). No presta servicio directo de transporte ni actúa como intermediaria de cobros de viajes.
     </div>
   </main>
 
   <footer>
-    <div><strong>Viaje Rural</strong> · <strong>Servi Eternal S.A.</strong> · Costa Rica</div>
+    <div><strong>Viaje Rural</strong> · <strong>Servi Eternal S.A.</strong> (Céd. Jur. <strong>3-101-862159</strong>) · Diciembre 2026 · Costa Rica</div>
     <div style="margin-top: 0.35rem;">
       <a href="privacidad.html">Política de Privacidad</a> ·
-      <a href="https://wa.me/50660111182?text=Hola%2C%20necesito%20soporte%20con%20Viaje%20Rural" target="_blank">Soporte 6011-1182</a>
+      <a href="https://wa.me/50660111182?text=Hola%2C%20necesito%20soporte%20con%20Viaje%20Rural" target="_blank" rel="noopener">Soporte 6011-1182</a>
     </div>
   </footer>
 
@@ -150,9 +154,11 @@
         kicker: "MOVILIDAD COMUNITARIA · AHORRO DE DATOS Y BATERÍA",
         h1: "Conexión directa entre pasajeros y conductores en zonas rurales",
         lead: "Herramienta digital pensada para comunidades y rutas rurales de Costa Rica. El mapa solo carga bajo demanda y cada traslado se coordina sin comisiones por viaje.",
-        ctaWa: "WhatsApp Soporte (6011-1182)",
-        ctaPriv: "Ver Política de Privacidad",
-        status: "Operado por <strong>Servi Eternal S.A.</strong> · Red de contacto comunitario",
+        ctaPlay: "▶ Google Play (Prueba cerrada)",
+        ctaWa: "WhatsApp (6011-1182)",
+        ctaPriv: "Política de Privacidad",
+        testNote: "Acceso disponible para probadores habilitados en Google Play Console.",
+        status: "Operado por <strong>Servi Eternal S.A.</strong> · Céd. Jur. <strong>3-101-862159</strong> · Inicio: Diciembre 2026",
         delLink: "Eliminación de datos",
         howTitle: "Cómo funciona la plataforma",
         f1t: "Mapa bajo demanda",
@@ -164,8 +170,8 @@
         passT: "Para Pasajeros",
         passD: "Solicita traslados en tu comunidad, revisa la información del conductor y coordina de forma clara y directa.",
         drvT: "Para Conductores",
-        drvD: "Licencia mensual fija de conexión (₡7,000 IVA incluido) sin porcentajes descontados por cada viaje realizado.",
-        legal: "<strong>Aviso importante:</strong> Viaje Rural es una herramienta tecnológica de contacto comunitario operada por <strong>Servi Eternal S.A.</strong> No presta servicio directo de transporte ni actúa como intermediaria de cobros de viajes.",
+        drvD: "Licencia mensual de conexión según la tarifa vigente configurada en la aplicación (sujeta a ajustes anuales de hasta un 10 %, IVA incluido), sin porcentajes descontados por cada viaje realizado.",
+        legal: "<strong>Respaldo institucional:</strong> Viaje Rural es una herramienta tecnológica de contacto comunitario que inicia operaciones en <strong>diciembre de 2026</strong>, desarrollada y operada por <strong>Servi Eternal S.A.</strong> (Cédula Jurídica <strong>3-101-862159</strong>). No presta servicio directo de transporte ni actúa como intermediaria de cobros de viajes.",
         navPriv: "Políticas",
         navSup: "Soporte"
       },
@@ -173,9 +179,11 @@
         kicker: "COMMUNITY MOBILITY · DATA & BATTERY SAVING",
         h1: "Direct connection between riders and local drivers in rural areas",
         lead: "Digital tool built for rural communities and routes in Costa Rica. Maps load on demand only and trips are coordinated with zero per-ride commissions.",
-        ctaWa: "WhatsApp Support (6011-1182)",
-        ctaPriv: "View Privacy Policy",
-        status: "Operated by <strong>Servi Eternal S.A.</strong> · Community contact network",
+        ctaPlay: "▶ Google Play (Closed test)",
+        ctaWa: "WhatsApp (6011-1182)",
+        ctaPriv: "Privacy Policy",
+        testNote: "Available to testers enabled in Google Play Console.",
+        status: "Operated by <strong>Servi Eternal S.A.</strong> · Corp. ID <strong>3-101-862159</strong> · Launch: December 2026",
         delLink: "Data deletion",
         howTitle: "How the platform works",
         f1t: "On-demand map",
@@ -187,8 +195,8 @@
         passT: "For Riders",
         passD: "Request rides in your community, check driver details, and coordinate clearly and directly.",
         drvT: "For Drivers",
-        drvD: "Fixed monthly connection pass (₡7,000 VAT included) with no percentage cut deducted from your trips.",
-        legal: "<strong>Important notice:</strong> Viaje Rural is a community contact technology tool operated by <strong>Servi Eternal S.A.</strong> It does not directly provide transportation services or process trip payments.",
+        drvD: "Monthly connection pass based on the active rate set in the app (subject to annual adjustments of up to 10%, VAT included), with no percentage cut deducted from your trips.",
+        legal: "<strong>Institutional notice:</strong> Viaje Rural is a community contact technology tool launching in <strong>December 2026</strong>, developed and operated by <strong>Servi Eternal S.A.</strong> (Corporate ID <strong>3-101-862159</strong>). It does not directly provide transportation services or process trip payments.",
         navPriv: "Privacy",
         navSup: "Support"
       }
@@ -202,8 +210,10 @@
       document.getElementById("t-kicker").textContent = t.kicker;
       document.getElementById("t-h1").textContent = t.h1;
       document.getElementById("t-lead").textContent = t.lead;
+      document.getElementById("t-cta-play").textContent = t.ctaPlay;
       document.getElementById("t-cta-wa").textContent = t.ctaWa;
       document.getElementById("t-cta-priv").textContent = t.ctaPriv;
+      document.getElementById("t-test-note").textContent = t.testNote;
       document.getElementById("t-status").innerHTML = t.status;
       document.getElementById("t-del-link").textContent = t.delLink;
       document.getElementById("t-how-title").textContent = t.howTitle;
