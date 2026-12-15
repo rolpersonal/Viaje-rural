@@ -3,89 +3,224 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viaje Rural | Conexión de Movilidad Comunitaria en Costa Rica</title>
-  <meta name="description" content="Viaje Rural es una plataforma tecnológica de conexión entre pasajeros y conductores locales en zonas rurales y comunidades de Costa Rica." />
+  <title>Viaje Rural | Movilidad Comunitaria y Ahorro de Datos</title>
+  <meta name="description" content="Plataforma tecnológica de conexión entre pasajeros y conductores locales en zonas rurales de Costa Rica." />
   <style>
     :root {
-      --verde-oscuro: #14532d;
-      --verde-principal: #16a34a;
-      --verde-claro: #dcfce7;
+      --verde: #16a34a;
+      --verde-oscuro: #15803d;
+      --verde-suave: #f0fdf4;
+      --borde: #e2e8f0;
+      --texto: #0f172a;
+      --gris: #475569;
       --fondo: #f8fafc;
-      --texto: #1e293b;
-      --gris: #64748b;
       --blanco: #ffffff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--fondo); color: var(--texto); line-height: 1.6; }
-    header { background: var(--blanco); border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 50; }
-    .nav { max-width: 1080px; margin: auto; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.35rem; font-weight: 800; color: var(--verde-oscuro); display: flex; align-items: center; gap: 0.5rem; }
-    .logo span { background: var(--verde-principal); color: white; padding: 0.2rem 0.55rem; border-radius: 8px; font-size: 0.95rem; }
-    .nav-links { display: flex; gap: 1rem; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--texto); font-weight: 600; font-size: 0.92rem; }
-    .btn { display: inline-block; background: var(--verde-principal); color: var(--blanco); padding: 0.75rem 1.35rem; border-radius: 10px; text-decoration: none; font-weight: 700; transition: 0.2s; border: none; cursor: pointer; }
-    .btn:hover { background: var(--verde-oscuro); }
-    .btn-outline { background: var(--blanco); color: var(--verde-oscuro); border: 2px solid var(--verde-principal); }
-    .hero { background: linear-gradient(135deg, #14532d 0%, #166534 100%); color: var(--blanco); padding: 4rem 1.25rem; text-align: center; }
-    .hero-inner { max-width: 780px; margin: auto; }
-    .badge { display: inline-block; background: rgba(255,255,255,0.16); padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
-    .hero h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 1rem; }
-    .hero p { font-size: 1.08rem; opacity: 0.92; margin-bottom: 1.75rem; }
-    .hero-buttons { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
-    section { max-width: 1080px; margin: auto; padding: 3.5rem 1.25rem; }
-    h2 { font-size: 1.75rem; color: var(--verde-oscuro); margin-bottom: 0.65rem; text-align: center; }
-    .subtitle { text-align: center; color: var(--gris); max-width: 660px; margin: 0 auto 2.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    .card { background: var(--blanco); padding: 1.5rem; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-    .card h3 { color: var(--verde-oscuro); margin-bottom: 0.5rem; font-size: 1.15rem; }
-    .card p { color: var(--gris); font-size: 0.95rem; }
-    .icon-box { width: 42px; height: 42px; background: var(--verde-claro); color: var(--verde-oscuro); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin-bottom: 0.9rem; }
-    .aviso-legal { background: var(--verde-claro); border-left: 5px solid var(--verde-principal); padding: 1.5rem; border-radius: 12px; margin-top: 1.5rem; }
-    .aviso-legal h3 { color: var(--verde-oscuro); margin-bottom: 0.4rem; }
-    .aviso-legal p { color: #1e3a2f; font-size: 0.95rem; }
-    .contacto-box { background: var(--blanco); border: 1px solid #e2e8f0; border-radius: 16px; padding: 2rem; text-align: center; max-width: 680px; margin: auto; }
-    footer { background: #0f172a; color: #cbd5e1; padding: 2.5rem 1.25rem; text-align: center; font-size: 0.9rem; }
-    footer strong { color: var(--blanco); }
-    footer a { color: #86efac; text-decoration: none; }
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 1.8rem; }
-      .nav-links a:not(.btn) { display: none; }
-    }
+    body { background: var(--fondo); color: var(--texto); line-height: 1.55; }
+    header { background: var(--blanco); border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 40; }
+    .nav { max-width: 780px; margin: auto; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.15rem; color: var(--texto); text-decoration: none; }
+    .brand-icon { width: 32px; height: 32px; border-radius: 9px; background: var(--verde-suave); border: 1px solid #bbf7d0; color: var(--verde); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .nav-actions { display: flex; align-items: center; gap: 0.45rem; }
+    .lang-box { display: inline-flex; background: #f1f5f9; padding: 2px; border-radius: 8px; border: 1px solid var(--borde); }
+    .lang-btn { border: none; background: transparent; padding: 0.28rem 0.55rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; color: var(--gris); cursor: pointer; }
+    .lang-btn.active { background: var(--blanco); color: var(--texto); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .link-pill { text-decoration: none; font-size: 0.82rem; font-weight: 700; color: var(--texto); background: var(--blanco); border: 1px solid var(--borde); padding: 0.38rem 0.65rem; border-radius: 999px; white-space: nowrap; }
+    .support-pill { text-decoration: none; font-size: 0.82rem; font-weight: 700; color: var(--verde-oscuro); background: var(--verde-suave); border: 1px solid #bbf7d0; padding: 0.38rem 0.7rem; border-radius: 999px; white-space: nowrap; }
+
+    .container { max-width: 780px; margin: auto; padding: 1.5rem 1rem 3rem; }
+    .hero-card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 18px; padding: 1.75rem 1.35rem; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
+    .kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--verde-oscuro); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.85rem; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 0.75rem; color: var(--texto); }
+    .lead { color: var(--gris); font-size: 0.98rem; margin-bottom: 1.25rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.1rem; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; background: var(--verde); color: var(--blanco); text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 0.75rem 1.2rem; border-radius: 11px; border: none; cursor: pointer; }
+    .btn-primary:hover { background: var(--verde-oscuro); }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; background: var(--blanco); color: var(--texto); text-decoration: none; font-weight: 700; font-size: 0.92rem; padding: 0.72rem 1.1rem; border-radius: 11px; border: 1px solid var(--borde); }
+    .status-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.9rem; border-top: 1px solid #f1f5f9; font-size: 0.82rem; color: var(--gris); }
+    .status-line a { color: var(--verde-oscuro); font-weight: 700; text-decoration: none; }
+
+    .section-title { margin: 1.75rem 0 0.85rem; font-size: 1rem; font-weight: 800; color: var(--texto); }
+    .feature-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .feature-item { background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: 1rem 1.15rem; display: flex; gap: 0.9rem; align-items: flex-start; }
+    .step-badge { min-width: 30px; height: 30px; border-radius: 8px; background: #f1f5f9; color: var(--texto); font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; }
+    .feature-item h2 { font-size: 0.96rem; font-weight: 700; margin-bottom: 0.15rem; color: var(--texto); }
+    .feature-item p { font-size: 0.88rem; color: var(--gris); }
+
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .info-card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: 1.1rem; }
+    .info-card h3 { font-size: 0.98rem; color: var(--verde-oscuro); margin-bottom: 0.35rem; }
+    .info-card p { font-size: 0.88rem; color: var(--gris); }
+
+    .legal-box { margin-top: 1rem; background: var(--verde-suave); border: 1px solid #bbf7d0; border-radius: 14px; padding: 1rem 1.15rem; font-size: 0.86rem; color: #14532d; }
+
+    footer { text-align: center; padding: 1.5rem 1rem 2.25rem; font-size: 0.82rem; color: var(--gris); }
+    footer a { color: var(--verde-oscuro); font-weight: 700; text-decoration: none; margin: 0 0.4rem; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="nav">
-      <div class="logo"><span>VR</span> Viaje Rural</div>
-      <div class="nav-links">
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#conductores">Conductores</a>
-        <a href="privacidad.html">Políticas</a>
-        <a href="#contacto" class="btn" style="padding:0.5rem 1rem;">Soporte</a>
+      <a href="#" class="brand">
+        <span class="brand-icon">VR</span>
+        <span>Viaje Rural</span>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-box" aria-label="Idioma">
+          <button type="button" class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <a href="privacidad.html" class="link-pill" id="nav-privacy">Políticas</a>
+        <a href="https://wa.me/50660111182?text=Hola%2C%20necesito%20soporte%20con%20Viaje%20Rural" target="_blank" class="support-pill" id="nav-support">Soporte</a>
       </div>
     </div>
   </header>
 
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="badge">🇨🇷 Movilidad comunitaria en zonas rurales de Costa Rica</div>
-      <h1>Conectamos pasajeros y conductores locales en tu comunidad</h1>
-      <p>Una herramienta digital ágil, segura y transparente para coordinar traslados en zonas rurales y comunidades de Costa Rica sin comisiones por viaje.</p>
-      <div class="hero-buttons">
-        <a href="#como-funciona" class="btn">Conocer la plataforma</a>
-        <a href="https://wa.me/50662546546?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Viaje%20Rural" target="_blank" class="btn btn-outline">Contactar por WhatsApp</a>
+  <main class="container">
+    <section class="hero-card">
+      <div class="kicker" id="t-kicker">MOVILIDAD COMUNITARIA · AHORRO DE DATOS Y BATERÍA</div>
+      <h1 id="t-h1">Conexión directa entre pasajeros y conductores en zonas rurales</h1>
+      <p class="lead" id="t-lead">Herramienta digital pensada para comunidades y rutas rurales de Costa Rica. El mapa solo carga bajo demanda y cada traslado se coordina sin comisiones por viaje.</p>
+
+      <div class="cta-row">
+        <a href="https://wa.me/50660111182?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Viaje%20Rural" target="_blank" class="btn-primary" id="t-cta-wa">WhatsApp Soporte (6011-1182)</a>
+        <a href="privacidad.html" class="btn-secondary" id="t-cta-priv">Ver Política de Privacidad</a>
+      </div>
+
+      <div class="status-line">
+        <span id="t-status">Operado por <strong>Servi Eternal S.A.</strong> · Red de contacto comunitario</span>
+        <a href="privacidad.html" id="t-del-link">Eliminación de datos</a>
+      </div>
+    </section>
+
+    <div class="section-title" id="t-how-title">Cómo funciona la plataforma</div>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="step-badge">01</div>
+        <div>
+          <h2 id="t-f1-t">Mapa bajo demanda</h2>
+          <p id="t-f1-d">Se activa únicamente cuando lo necesitas para ahorrar datos móviles y batería en zonas con señal variable.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="step-badge">02</div>
+        <div>
+          <h2 id="t-f2-t">Ubicación optimizada y PIN de seguridad</h2>
+          <p id="t-f2-d">Conecta solicitudes de traslado con conductores locales cercanos y protege la recogida mediante código PIN de verificación.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="step-badge">03</div>
+        <div>
+          <h2 id="t-f3-t">Acuerdo directo sin comisiones por viaje</h2>
+          <p id="t-f3-d">La aplicación no retiene porcentajes por trayecto; el acuerdo del traslado se realiza directamente entre pasajero y conductor.</p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <section id="como-funciona">
-    <h2>¿Cómo funciona Viaje Rural?</h2>
-    <p class="subtitle">Pensada para comunidades, distritos y zonas rurales donde conectar con conductores cercanos de forma directa marca la diferencia.</p>
-    <div class="grid">
-      <div class="card">
-        <div class="icon-box">1</div>
-        <h3>Indica tu punto de recogida</h3>
-        <p>Señala dónde te encuentras y hacia dónde vas mediante mapa GPS o referencias locales claras de tu zona.</p>
+    <div class="two-col">
+      <div class="info-card">
+        <h3 id="t-pass-t">Para Pasajeros</h3>
+        <p id="t-pass-d">Solicita traslados en tu comunidad, revisa la información del conductor y coordina de forma clara y directa.</p>
       </div>
-      <div class="card">
+      <div class="info-card">
+        <h3 id="t-drv-t">Para Conductores</h3>
+        <p id="t-drv-d">Licencia mensual fija de conexión (₡7,000 IVA incluido) sin porcentajes descontados por cada viaje realizado.</p>
+      </div>
+    </div>
+
+    <div class="legal-box" id="t-legal">
+      <strong>Aviso importante:</strong> Viaje Rural es una herramienta tecnológica de contacto comunitario operada por <strong>Servi Eternal S.A.</strong> No presta servicio directo de transporte ni actúa como intermediaria de cobros de viajes.
+    </div>
+  </main>
+
+  <footer>
+    <div><strong>Viaje Rural</strong> · <strong>Servi Eternal S.A.</strong> · Costa Rica</div>
+    <div style="margin-top: 0.35rem;">
+      <a href="privacidad.html">Política de Privacidad</a> ·
+      <a href="https://wa.me/50660111182?text=Hola%2C%20necesito%20soporte%20con%20Viaje%20Rural" target="_blank">Soporte 6011-1182</a>
+    </div>
+  </footer>
+
+  <script>
+    const texts = {
+      es: {
+        kicker: "MOVILIDAD COMUNITARIA · AHORRO DE DATOS Y BATERÍA",
+        h1: "Conexión directa entre pasajeros y conductores en zonas rurales",
+        lead: "Herramienta digital pensada para comunidades y rutas rurales de Costa Rica. El mapa solo carga bajo demanda y cada traslado se coordina sin comisiones por viaje.",
+        ctaWa: "WhatsApp Soporte (6011-1182)",
+        ctaPriv: "Ver Política de Privacidad",
+        status: "Operado por <strong>Servi Eternal S.A.</strong> · Red de contacto comunitario",
+        delLink: "Eliminación de datos",
+        howTitle: "Cómo funciona la plataforma",
+        f1t: "Mapa bajo demanda",
+        f1d: "Se activa únicamente cuando lo necesitas para ahorrar datos móviles y batería en zonas con señal variable.",
+        f2t: "Ubicación optimizada y PIN de seguridad",
+        f2d: "Conecta solicitudes de traslado con conductores locales cercanos y protege la recogida mediante código PIN de verificación.",
+        f3t: "Acuerdo directo sin comisiones por viaje",
+        f3d: "La aplicación no retiene porcentajes por trayecto; el acuerdo del traslado se realiza directamente entre pasajero y conductor.",
+        passT: "Para Pasajeros",
+        passD: "Solicita traslados en tu comunidad, revisa la información del conductor y coordina de forma clara y directa.",
+        drvT: "Para Conductores",
+        drvD: "Licencia mensual fija de conexión (₡7,000 IVA incluido) sin porcentajes descontados por cada viaje realizado.",
+        legal: "<strong>Aviso importante:</strong> Viaje Rural es una herramienta tecnológica de contacto comunitario operada por <strong>Servi Eternal S.A.</strong> No presta servicio directo de transporte ni actúa como intermediaria de cobros de viajes.",
+        navPriv: "Políticas",
+        navSup: "Soporte"
+      },
+      en: {
+        kicker: "COMMUNITY MOBILITY · DATA & BATTERY SAVING",
+        h1: "Direct connection between riders and local drivers in rural areas",
+        lead: "Digital tool built for rural communities and routes in Costa Rica. Maps load on demand only and trips are coordinated with zero per-ride commissions.",
+        ctaWa: "WhatsApp Support (6011-1182)",
+        ctaPriv: "View Privacy Policy",
+        status: "Operated by <strong>Servi Eternal S.A.</strong> · Community contact network",
+        delLink: "Data deletion",
+        howTitle: "How the platform works",
+        f1t: "On-demand map",
+        f1d: "Loads only when requested to save mobile data and battery in areas with variable coverage.",
+        f2t: "Optimized location & PIN verification",
+        f2d: "Matches ride requests with nearby local drivers and protects pickup with a verification PIN code.",
+        f3t: "Direct agreement with zero ride commission",
+        f3d: "The app takes no percentage cut per trip; ride arrangements are made directly between rider and driver.",
+        passT: "For Riders",
+        passD: "Request rides in your community, check driver details, and coordinate clearly and directly.",
+        drvT: "For Drivers",
+        drvD: "Fixed monthly connection pass (₡7,000 VAT included) with no percentage cut deducted from your trips.",
+        legal: "<strong>Important notice:</strong> Viaje Rural is a community contact technology tool operated by <strong>Servi Eternal S.A.</strong> It does not directly provide transportation services or process trip payments.",
+        navPriv: "Privacy",
+        navSup: "Support"
+      }
+    };
+
+    function setLang(lang) {
+      const t = texts[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("btn-es").classList.toggle("active", lang === "es");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("t-kicker").textContent = t.kicker;
+      document.getElementById("t-h1").textContent = t.h1;
+      document.getElementById("t-lead").textContent = t.lead;
+      document.getElementById("t-cta-wa").textContent = t.ctaWa;
+      document.getElementById("t-cta-priv").textContent = t.ctaPriv;
+      document.getElementById("t-status").innerHTML = t.status;
+      document.getElementById("t-del-link").textContent = t.delLink;
+      document.getElementById("t-how-title").textContent = t.howTitle;
+      document.getElementById("t-f1-t").textContent = t.f1t;
+      document.getElementById("t-f1-d").textContent = t.f1d;
+      document.getElementById("t-f2-t").textContent = t.f2t;
+      document.getElementById("t-f2-d").textContent = t.f2d;
+      document.getElementById("t-f3-t").textContent = t.f3t;
+      document.getElementById("t-f3-d").textContent = t.f3d;
+      document.getElementById("t-pass-t").textContent = t.passT;
+      document.getElementById("t-pass-d").textContent = t.passD;
+      document.getElementById("t-drv-t").textContent = t.drvT;
+      document.getElementById("t-drv-d").textContent = t.drvD;
+      document.getElementById("t-legal").innerHTML = t.legal;
+      document.getElementById("nav-privacy").textContent = t.navPriv;
+      document.getElementById("nav-support").textContent = t.navSup;
+    }
+  </script>
+</body>
+</html>
