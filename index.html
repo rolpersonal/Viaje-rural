@@ -1,43 +1,91 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidad - Viaje Rural</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viaje Rural | Conexión de Movilidad Comunitaria en Costa Rica</title>
+  <meta name="description" content="Viaje Rural es una plataforma tecnológica de conexión entre pasajeros y conductores locales en zonas rurales y comunidades de Costa Rica." />
   <style>
-    body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #222; }
-    h1, h2 { color: #1b5e20; }
+    :root {
+      --verde-oscuro: #14532d;
+      --verde-principal: #16a34a;
+      --verde-claro: #dcfce7;
+      --fondo: #f8fafc;
+      --texto: #1e293b;
+      --gris: #64748b;
+      --blanco: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--fondo); color: var(--texto); line-height: 1.6; }
+    header { background: var(--blanco); border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 50; }
+    .nav { max-width: 1080px; margin: auto; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.35rem; font-weight: 800; color: var(--verde-oscuro); display: flex; align-items: center; gap: 0.5rem; }
+    .logo span { background: var(--verde-principal); color: white; padding: 0.2rem 0.55rem; border-radius: 8px; font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 1rem; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--texto); font-weight: 600; font-size: 0.92rem; }
+    .btn { display: inline-block; background: var(--verde-principal); color: var(--blanco); padding: 0.75rem 1.35rem; border-radius: 10px; text-decoration: none; font-weight: 700; transition: 0.2s; border: none; cursor: pointer; }
+    .btn:hover { background: var(--verde-oscuro); }
+    .btn-outline { background: var(--blanco); color: var(--verde-oscuro); border: 2px solid var(--verde-principal); }
+    .hero { background: linear-gradient(135deg, #14532d 0%, #166534 100%); color: var(--blanco); padding: 4rem 1.25rem; text-align: center; }
+    .hero-inner { max-width: 780px; margin: auto; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.16); padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
+    .hero h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 1rem; }
+    .hero p { font-size: 1.08rem; opacity: 0.92; margin-bottom: 1.75rem; }
+    .hero-buttons { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
+    section { max-width: 1080px; margin: auto; padding: 3.5rem 1.25rem; }
+    h2 { font-size: 1.75rem; color: var(--verde-oscuro); margin-bottom: 0.65rem; text-align: center; }
+    .subtitle { text-align: center; color: var(--gris); max-width: 660px; margin: 0 auto 2.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--blanco); padding: 1.5rem; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+    .card h3 { color: var(--verde-oscuro); margin-bottom: 0.5rem; font-size: 1.15rem; }
+    .card p { color: var(--gris); font-size: 0.95rem; }
+    .icon-box { width: 42px; height: 42px; background: var(--verde-claro); color: var(--verde-oscuro); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin-bottom: 0.9rem; }
+    .aviso-legal { background: var(--verde-claro); border-left: 5px solid var(--verde-principal); padding: 1.5rem; border-radius: 12px; margin-top: 1.5rem; }
+    .aviso-legal h3 { color: var(--verde-oscuro); margin-bottom: 0.4rem; }
+    .aviso-legal p { color: #1e3a2f; font-size: 0.95rem; }
+    .contacto-box { background: var(--blanco); border: 1px solid #e2e8f0; border-radius: 16px; padding: 2rem; text-align: center; max-width: 680px; margin: auto; }
+    footer { background: #0f172a; color: #cbd5e1; padding: 2.5rem 1.25rem; text-align: center; font-size: 0.9rem; }
+    footer strong { color: var(--blanco); }
+    footer a { color: #86efac; text-decoration: none; }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.8rem; }
+      .nav-links a:not(.btn) { display: none; }
+    }
   </style>
 </head>
 <body>
-  <h1>Política de Privacidad de Viaje Rural</h1>
-  <p><strong>Última actualización:</strong> 3 de diciembre de 2026</p>
 
-  <p><strong>Viaje Rural</strong> es una aplicación móvil diseñada para conectar a pasajeros y conductores en comunidades rurales de Costa Rica. Esta Política de Privacidad explica cómo recopilamos, usamos y protegemos su información.</p>
+  <header>
+    <div class="nav">
+      <div class="logo"><span>VR</span> Viaje Rural</div>
+      <div class="nav-links">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#conductores">Conductores</a>
+        <a href="privacidad.html">Políticas</a>
+        <a href="#contacto" class="btn" style="padding:0.5rem 1rem;">Soporte</a>
+      </div>
+    </div>
+  </header>
 
-  <h2>1. Información que recopilamos</h2>
-  <ul>
-    <li><strong>Datos de registro y perfil:</strong> Nombre, número de teléfono, correo electrónico, rol de usuario (pasajero o conductor) y, en el caso de conductores, datos básicos del vehículo (tipo, placa y modelo).</li>
-    <li><strong>Ubicación (GPS):</strong> Recopilamos la ubicación precisa y aproximada en tiempo real mientras utiliza la aplicación para calcular rutas, mostrar conductores cercanos, permitir el seguimiento del viaje y brindar seguridad durante el traslado.</li>
-    <li><strong>Datos de uso y seguridad:</strong> Registro de viajes realizados y códigos PIN de verificación para confirmar el inicio seguro de cada trayecto.</li>
-  </ul>
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="badge">🇨🇷 Movilidad comunitaria en zonas rurales de Costa Rica</div>
+      <h1>Conectamos pasajeros y conductores locales en tu comunidad</h1>
+      <p>Una herramienta digital ágil, segura y transparente para coordinar traslados en zonas rurales y comunidades de Costa Rica sin comisiones por viaje.</p>
+      <div class="hero-buttons">
+        <a href="#como-funciona" class="btn">Conocer la plataforma</a>
+        <a href="https://wa.me/50662546546?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Viaje%20Rural" target="_blank" class="btn btn-outline">Contactar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
 
-  <h2>2. Uso de la información</h2>
-  <p>Utilizamos los datos recopilados únicamente para:</p>
-  <ul>
-    <li>Conectar solicitudes de viaje entre pasajeros y conductores disponibles.</li>
-    <li>Mostrar la ubicación y progreso del viaje en tiempo real.</li>
-    <li>Verificar la identidad y seguridad mediante PIN entre pasajero y conductor.</li>
-    <li>Gestionar el soporte técnico y la administración de cuentas de conductores.</li>
-  </ul>
-
-  <h2>3. Almacenamiento y seguridad</h2>
-  <p>La información se almacena y procesa utilizando servicios seguros en la nube (Google Firebase), aplicando cifrado en tránsito (HTTPS/TLS) para proteger sus datos contra accesos no autorizados. No vendemos ni alquilamos su información personal a terceros.</p>
-
-  <h2>4. Eliminación de cuenta y datos</h2>
-  <p>Cualquier usuario puede solicitar la eliminación de su cuenta y de todos sus datos personales asociados enviando un correo electrónico a <strong>Servieternal@gmail.com</strong> con el asunto <em>"Eliminar cuenta Viaje Rural"</em>. La eliminación se procesará en un plazo máximo de 7 días hábiles.</p>
-
-  <h2>5. Contacto</h2>
-  <p>Si tiene preguntas sobre esta Política de Privacidad o el manejo de sus datos, puede escribirnos a: <strong>Servieternal@gmail.com</strong></p>
-</body>
-</html>
+  <section id="como-funciona">
+    <h2>¿Cómo funciona Viaje Rural?</h2>
+    <p class="subtitle">Pensada para comunidades, distritos y zonas rurales donde conectar con conductores cercanos de forma directa marca la diferencia.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon-box">1</div>
+        <h3>Indica tu punto de recogida</h3>
+        <p>Señala dónde te encuentras y hacia dónde vas mediante mapa GPS o referencias locales claras de tu zona.</p>
+      </div>
+      <div class="card">
